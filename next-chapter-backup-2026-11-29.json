@@ -1,0 +1,27 @@
+{
+  "format": "next-chapter-backup",
+  "version": 1,
+  "exportedAt": "2026-11-29T14:29:27.459Z",
+  "data": {
+    "college": [],
+    "scholarship": [],
+    "task": [
+      {
+        "id": "fresh",
+        "name": "Fresh task",
+        "done": false
+      },
+      {
+        "id": "second",
+        "name": "Second task",
+        "done": false
+      }
+    ],
+    "essay": [],
+    "activity": [],
+    "profile": {},
+    "onboardingComplete": true,
+    "guideGoal": "aid",
+    "guideCollegeId": ""
+  }
+}

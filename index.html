@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f3">
+  <title>Next Chapter | College planning, made lighter</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="planning-crypto.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="discovery.js" defer></script>
+  <script src="college-discovery.js" defer></script>
+  <script src="program-discovery.js" defer></script>
+  <script src="texas.js" defer></script>
+  <script src="states.js" defer></script>
+  <script src="opportunities.js" defer></script>
+  <script src="backup.js" defer></script>
+  <script src="document-vault.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="Next Chapter home">
+        <span class="brand-mark">n<span>✳</span></span>
+        <span>next chapter<small>YOUR COLLEGE COMPANION</small></span>
+      </a>
+      <div class="sidebar-label">YOUR NEXT STEPS</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#find" data-section-link="find"><span>⌕</span> Find</a>
+        <a href="#overview" data-section-link="plan"><span>☑</span> Plan</a>
+        <a href="#helper" data-section-link="apply"><span>▣</span> Apply</a>
+        <a href="#feedback" data-section-link="feedback" data-page="feedback">Feedback</a>
+      </nav>
+      <nav class="section-navigation" aria-label="Find pages" data-section-nav="find" hidden>
+        <a href="#find" data-page="find">Start finding</a>
+        <a href="#colleges" data-page="colleges">Programs & colleges</a>
+        <a href="#scholarships" data-page="scholarships">Scholarships & aid</a>
+      </nav>
+      <nav class="section-navigation" aria-label="Plan pages" data-section-nav="plan" hidden>
+        <a href="#overview" data-page="overview">My plan</a>
+        <a href="#opportunities" data-page="opportunities">Saved opportunities</a>
+        <a href="#tasks" data-page="tasks">Tasks & deadlines</a>
+        <a href="#profile" data-page="profile">Student resource hub</a>
+      </nav>
+      <nav class="section-navigation" aria-label="Apply pages" data-section-nav="apply" hidden>
+        <a href="#helper" data-page="helper">Application helper</a>
+        <a href="#essays" data-page="essays">Essay studio</a>
+        <a href="#opportunities">Saved opportunities</a>
+        <a href="#profile">Student resource hub</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-sparkle">✳</div>
+        <strong>One step at a time.</strong>
+        <p>Big dreams are built from small, doable things.</p>
+        <span>YOU'VE GOT THIS ↗</span>
+      </div>
+      <div class="privacy"><span>◉</span> Saved on this browser only</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="topbar-title">YOUR SPACE <span>/</span> <strong id="topbar-page">OVERVIEW</strong></div>
+        <div class="topbar-right"><span class="date-label" id="today-label"></span><span class="avatar">✳</span></div>
+      </header>
+      <div class="content">
+        <div id="storage-warning" class="tip-strip" role="alert" hidden></div>
+        <section id="find" class="page" hidden aria-labelledby="find-title">
+          <div class="page-header"><div><div class="eyebrow"><span class="eyebrow-dot"></span> STEP 1 · FIND</div><h1 id="find-title">Explore your <em>options.</em></h1><p class="lede" id="find-intro">Start wherever you are. You can explore a career, a school, or ways to pay.</p></div></div>
+          <div class="item-grid" id="find-options">
+            <article class="item-card" id="find-schools"><h2>Programs & colleges</h2><p>Find nearby schools by program or search for a school by name. Community colleges and career training are welcome here.</p><a class="button primary" href="#colleges">Find schools ↗</a></article>
+            <article class="item-card" id="find-aid"><h2>Scholarships & aid</h2><p>Explore scholarship listings and state aid resources, then verify requirements with the provider.</p><a class="button primary" href="#scholarships">Find aid ↗</a></article>
+            <article class="item-card"><h2>Already saved something?</h2><p>Review your schools and scholarships together, then make a plan.</p><a class="button secondary" href="#opportunities">See saved opportunities ↗</a></article>
+          </div>
+        </section>
+        <section id="overview" class="page" aria-labelledby="overview-title">
+          <div class="browser-note">Your saved planning information is encrypted in this browser. It won't sync across devices and may be lost if browser data is cleared. Keep a separate backup.</div>
+          <div id="welcome-setup" class="panel welcome-setup" hidden>
+            <div class="eyebrow muted">A QUICK START</div><h2>Let's make this yours.</h2>
+            <p>These details are optional and can be changed later. Residency is not necessarily your mailing address.</p>
+            <form id="welcome-form">
+              <div class="profile-grid">
+                <label class="field"><span>What are you working on?</span><select name="planningFocus"><option value="">Not sure yet</option><option value="college">Applying to college or training</option><option value="scholarships">Finding scholarships</option><option value="both">Both</option></select></label>
+                <label class="field"><span>Application pathway</span><select name="pathway"><option value="">Not sure yet</option><option>First-year undergraduate</option><option>Transfer undergraduate</option><option>Certificate or career training</option><option>Graduate</option><option>Other</option></select></label>
+                <label class="field"><span>Field of study or interest</span><input name="studyArea" placeholder="e.g. Nursing"></label>
+                <label class="field"><span>Scholarship residency state</span><input name="scholarshipResidency" maxlength="2" pattern="[A-Za-z]{2}" title="Enter a two-letter state abbreviation" placeholder="Optional, e.g. TX"></label>
+              </div>
+              <div class="welcome-actions"><button type="submit" class="button primary">Save and continue ↗</button><button type="button" class="button secondary" id="skip-welcome">Skip for now</button></div>
+            </form>
+          </div>
+          <section id="next-action" class="panel coach-dashboard" aria-label="Braelynn's next steps"></section>
+          <div class="welcome-row">
+            <div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR JOURNEY STARTS HERE</div>
+              <h1 id="overview-title">Your next chapter,<br><em>all in one place.</em></h1>
+              <p class="lede">College planning is a lot. This is your space to make it feel a little less overwhelming.</p>
+              <div class="welcome-actions"><button class="button primary" id="overview-primary-action" data-open="college">Add a college <span>↗</span></button><a class="text-link" href="#tasks">See your to-do list <span>→</span></a></div>
+            </div>
+            <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><span class="art-star star-one">✳</span><span class="art-star star-two">✦</span><div class="art-paper"><div class="paper-icon">✳</div><div class="paper-lines"><i></i><i></i><i></i></div><div class="paper-check">✓</div></div><div class="art-caption">A LITTLE PROGRESS<br>GOES A LONG WAY <span>↗</span></div></div>
+          </div>
+          <div class="section-heading overview-heading"><div><div class="eyebrow muted">THE BIG PICTURE</div><h2>A little overview.</h2><p>Everything you're working toward, at a glance.</p></div><span class="heading-sparkle">✳</span></div>
+          <div class="stat-grid">
+            <a class="stat-card lavender" href="#colleges"><div class="stat-top"><span class="stat-icon">▤</span><span>↗</span></div><div class="stat-number" id="college-count">0</div><div class="stat-name">Colleges on your list</div><div class="stat-foot">DREAM BIG, START HERE</div></a>
+            <a class="stat-card peach" href="#scholarships"><div class="stat-top"><span class="stat-icon">✧</span><span>↗</span></div><div class="stat-number" id="scholarship-count">0</div><div class="stat-name">Scholarships saved</div><div class="stat-foot">FIND YOUR OPPORTUNITIES</div></a>
+            <a class="stat-card sage" href="#tasks"><div class="stat-top"><span class="stat-icon">☑</span><span>↗</span></div><div class="stat-number" id="task-count">0</div><div class="stat-name">Tasks to tackle</div><div class="stat-foot">ONE THING AT A TIME</div></a>
+            <a class="stat-card butter" href="#essays"><div class="stat-top"><span class="stat-icon">▧</span><span>↗</span></div><div class="stat-number" id="essay-count">0</div><div class="stat-name">Essay drafts</div><div class="stat-foot">YOUR STORY MATTERS</div></a>
+          </div>
+          <div class="dashboard-grid">
+            <div class="panel upcoming-panel"><div class="panel-heading"><div><div class="eyebrow muted">WHAT'S NEXT</div><h3>Coming up</h3></div><a href="#tasks" class="small-link">View all <span>→</span></a></div><div id="upcoming-list"></div></div>
+            <div class="panel start-panel"><div class="eyebrow muted">A GOOD PLACE TO START</div><h3>Make it yours.</h3><p>A little setup now makes everything easier later.</p><div class="start-steps"><button data-open="college"><span>01</span><strong>Add a college you're curious about</strong><b>↗</b></button><button data-open="scholarship"><span>02</span><strong>Save a scholarship to explore</strong><b>↗</b></button><button data-open="task"><span>03</span><strong>Add your first task or deadline</strong><b>↗</b></button></div></div>
+          </div>
+          <div class="bottom-note"><span>✳</span> YOU DON'T HAVE TO HAVE IT ALL FIGURED OUT. JUST TAKE THE NEXT STEP. <span>✳</span></div>
+          <details class="panel backup-panel">
+            <summary>Backup or clear saved work</summary>
+            <div class="eyebrow muted">YOUR DATA</div><h3>Keep a backup.</h3>
+            <p>Planning backups are encrypted using your planning passphrase. Store the backup and passphrase safely. Older backups may be unencrypted. Restoring replaces the planning data in this browser. Documents have a separate encrypted backup and are not included.</p>
+            <p>To move your work to another device, download a backup, transfer it privately, and restore it there. This is a manual transfer, not automatic sync.</p>
+            <label class="field"><span>Passphrase for the backup being restored</span><input id="backup-passphrase" type="password" autocomplete="off" placeholder="Not needed for older unencrypted backups"></label>
+            <div class="welcome-actions"><button type="button" id="export-backup" class="button primary">Download backup ↗</button><input id="import-backup" type="file" accept=".json,application/json"><label class="button secondary backup-label" for="import-backup">Restore backup</label></div>
+            <div id="backup-status" role="status" aria-live="polite"></div>
+            <p>Locking reloads this app and discards unsaved changes. It also locks the separate document vault.</p>
+            <button type="button" id="lock-planning" class="button secondary">Lock this browser</button>
+            <p>To remove profile details, lists, and drafts from this browser, close other Next Chapter tabs first, then use the button below. Documents in the student hub must be deleted separately. Other open tabs may still hold data. Backups and copies on other devices are not removed.</p>
+            <button type="button" id="clear-data" class="button secondary">Clear this browser's planning data</button>
+          </details>
+        </section>
+
+        <section id="opportunities" class="page" hidden aria-labelledby="opportunities-title">
+          <div class="page-header"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR OPTIONS TOGETHER</div><h1 id="opportunities-title">Explore your <em>opportunities.</em></h1><p class="lede">See saved colleges and scholarships together, plus directory results when you choose to load them.</p></div></div>
+          <aside id="coach-opportunities" class="coach-tip" aria-label="Braelynn's guidance"></aside>
+          <div class="tip-strip"><span>✳</span><p><strong>A starting point, not a decision.</strong> Fit notes compare only available details; they don't guarantee admission or scholarship eligibility. Verify deadlines and requirements with the provider.</p></div>
+          <div class="welcome-actions"><button type="button" class="button primary" id="load-opportunities">Load scholarship results ↗</button><a class="text-link" href="#colleges">Add a college →</a><a class="text-link" href="#scholarships">More scholarship resources →</a></div>
+          <p class="helper-intro">Loading contacts a third-party directory. Your profile stays in this browser. Coverage is limited; saved opportunities are snapshots. Directory data: <a href="https://github.com/Grudged/open-scholarships" target="_blank" rel="noopener noreferrer">Open Scholarships by Grudged LLC</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>).</p>
+          <details class="panel optional-filters">
+            <summary id="opportunities-filter-summary">Filter directory results</summary><p>Saved opportunities stay visible. Filters apply only to loaded directory results.</p>
+            <div class="discovery-controls">
+              <label class="field"><span>Search directory</span><input id="opportunities-query" type="search" placeholder="Name, provider, or keyword"></label>
+              <label class="field"><span>Application window</span><select id="opportunities-window"><option value="open-unknown">Open, rolling, or unconfirmed</option><option value="open">Reported open or rolling</option><option value="all">All, including closed and upcoming</option></select></label>
+              <label class="field"><span>Residency filter</span><select id="opportunities-residency"><option value="all">All residency listings</option><option value="profile">Use saved residency state</option></select></label>
+              <label class="field"><span>Source verification</span><select id="opportunities-freshness"><option value="all">Any or unknown</option><option value="recent">Verified within 365 days</option></select></label>
+            </div>
+          </details>
+          <div id="opportunities-status" role="status" aria-live="polite"></div>
+          <div id="opportunities-list" class="item-grid discovery-list"></div>
+        </section>
+
+        <section id="profile" class="page" hidden aria-labelledby="profile-title">
+          <div class="page-header"><div><div class="eyebrow"><span class="eyebrow-dot"></span> TELL YOUR STORY ONCE</div><h1 id="profile-title">Your student <em>resource hub.</em></h1><p class="lede">Keep your information, experiences, drafts, and documents together to reuse when you apply.</p></div></div>
+          <aside id="coach-profile" class="coach-tip" aria-label="Braelynn's guidance"></aside>
+          <div class="tip-strip"><span>✳</span><p><strong>Use care with personal details.</strong> Planning information is encrypted when saved, but can be exposed while unlocked or on a compromised device. The document vault encrypts files separately. Neither feature has had an independent security review. Do not save Social Security numbers, passwords, tax returns, or financial records.</p></div>
+          <div class="panel college-resource">
+            <h2>Enter once, reuse when you apply.</h2>
+            <p>Save your profile and experiences below, keep essays in the essay studio, and copy answers from the application helper. Store a transcript in the optional document vault and download it when a provider asks for it. Nothing is submitted automatically.</p>
+            <p>This prototype holds one student per browser profile. Families can use separate browser profiles and separate backups for each student; these are not secure family accounts and do not provide access controls or sync.</p>
+            <div class="welcome-actions"><a class="small-link" href="#helper">Open reusable answers ↗</a><a class="small-link" href="#essays">Open essay drafts ↗</a><a class="small-link" href="#profile" data-vault-link>Go to documents ↓</a></div>
+          </div>
+          <form id="profile-form" class="profile-form">
+            <div class="section-heading"><div><div class="eyebrow muted">REUSABLE INFORMATION</div><h2>Contact details.</h2><p>Optional details you can refer to when completing applications. Nothing is sent to institutions.</p></div></div>
+            <div class="profile-grid">
+              <label class="field"><span>First or given name</span><input name="firstName" autocomplete="given-name"></label>
+              <label class="field"><span>Middle name</span><input name="middleName" autocomplete="additional-name"></label>
+              <label class="field"><span>Last or family name</span><input name="lastName" autocomplete="family-name"></label>
+              <label class="field"><span>Preferred name</span><input name="preferredName" autocomplete="nickname"></label>
+              <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email"></label>
+              <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+              <label class="field"><span>Street address</span><input name="address1" autocomplete="address-line1"></label>
+              <label class="field"><span>Apartment or address line 2</span><input name="address2" autocomplete="address-line2"></label>
+              <label class="field"><span>City or locality</span><input name="city" autocomplete="address-level2"></label>
+              <label class="field"><span>State, province, or region</span><input name="region" autocomplete="address-level1"></label>
+              <label class="field"><span>ZIP or postal code</span><input name="postalCode" autocomplete="postal-code"></label>
+              <label class="field"><span>Country</span><input name="country" autocomplete="country-name"></label>
+            </div>
+            <div class="section-heading"><div><div class="eyebrow muted">FOR YOUR FIT</div><h2>Education & goals.</h2><p>Used to compare with the information you enter for each opportunity.</p></div></div>
+            <div class="profile-grid">
+              <label class="field"><span>Application pathway</span><select name="pathway"><option value="">Not provided</option><option>First-year undergraduate</option><option>Transfer undergraduate</option><option>Certificate or career training</option><option>Graduate</option><option>Other</option></select></label>
+              <label class="field"><span>Scholarship residency state (two-letter U.S. abbreviation)</span><input name="scholarshipResidency" maxlength="2" pattern="[A-Za-z]{2}" title="Enter a two-letter state abbreviation, such as NV" placeholder="Optional, e.g. NV"><small>Use your applicable legal residency, not necessarily your mailing address. Check each scholarship's rules.</small></label>
+              <label class="field"><span>State of a school you're considering</span><input name="schoolState" maxlength="2" pattern="[A-Za-z]{2}" title="Enter a two-letter state abbreviation, such as TX" placeholder="Optional, e.g. TX"><small>This compares one school state at a time; it does not determine where you must attend.</small></label>
+              <label class="field"><span>Intended field of study</span><input name="studyArea" placeholder="e.g. Nursing"></label>
+              <label class="field"><span>Maximum annual college cost ($)</span><input name="budget" type="number" min="0" step="1" placeholder="Optional"></label>
+              <label class="field"><span>Current or most recent school</span><input name="school" placeholder="Optional"></label>
+              <label class="field"><span>Graduation or completion date</span><input name="graduation" placeholder="e.g. May 2027, if known"></label>
+              <label class="field"><span>GPA and scale</span><input name="gpa" placeholder="e.g. 3.5 / 4.0, if applicable"></label>
+              <label class="field"><span>Education history or transfer credits</span><input name="education" placeholder="Optional"></label>
+            </div>
+            <div class="section-heading"><div><div class="eyebrow muted">REUSABLE INFORMATION</div><h2>Your application notes.</h2><p>Use these to prepare applications yourself. They are not sent to institutions.</p></div></div>
+            <div class="profile-grid">
+              <label class="field"><span>Activities, work & service</span><textarea name="activities" placeholder="Roles, responsibilities, dates, and accomplishments"></textarea></label>
+              <label class="field"><span>Awards & achievements</span><textarea name="awards" placeholder="Honors, certifications, or other achievements"></textarea></label>
+              <label class="field"><span>Goals and interests</span><textarea name="goals" placeholder="What you hope to study or accomplish"></textarea></label>
+              <label class="field"><span>Materials to prepare</span><textarea name="materials" placeholder="Transcripts, recommenders, test scores, portfolio, or other materials"></textarea></label>
+            </div>
+            <button type="submit" class="button primary">Save profile <span>↗</span></button>
+          </form>
+          <div class="panel college-resource" id="fafsa-guide">
+            <div class="eyebrow muted">BRAELYNN'S FINANCIAL AID GUIDE</div>
+            <h2>Get ready for the FAFSA.</h2>
+            <p>The free FAFSA can connect eligible students to federal grants, work-study, and loans, and may be used for state or school aid. Eligible community colleges and career programs can qualify too. Requirements vary; completing this checklist does not determine eligibility.</p>
+            <ol>
+              <li>Choose the FAFSA for the school year you plan to attend. Check federal, state, and school deadlines; state and school deadlines may be earlier.</li>
+              <li>Create your own StudentAid.gov account. The FAFSA will identify any required parent or spouse contributors; each needs their own account. A contributor without a Social Security number can still create an account.</li>
+              <li>Have your legal name, date of birth, contact information, and identifying records ready. The form asks about education and citizenship; eligible noncitizens may need immigration records. Enter sensitive details only on the official form, not in this app.</li>
+              <li>Gather the tax return for the year specified by your FAFSA, and, if requested, current asset and child-support records. Each required contributor must provide consent and approval for IRS tax information and sign, even if they did not file taxes.</li>
+              <li>Add the schools you are considering to your FAFSA and check that each school and program participates in federal aid. Review and submit the form, then check its status and respond to school requests.</li>
+            </ol>
+            <p>Your saved contact details and college shortlist can help you prepare, but this app does not transfer or submit FAFSA information. Never save Social Security or immigration numbers, passwords, tax returns, financial account balances, or contributor information here.</p>
+            <div class="welcome-actions">
+              <button type="button" class="button primary" id="add-fafsa-tasks">Add FAFSA prep tasks</button>
+              <a class="small-link" href="https://studentaid.gov/h/apply-for-aid/fafsa" target="_blank" rel="noopener noreferrer">Open the free FAFSA ↗</a>
+              <a class="small-link" href="https://studentaid.gov/articles/things-you-need-for-fafsa/" target="_blank" rel="noopener noreferrer">Official checklist ↗</a>
+              <a class="small-link" href="https://studentaid.gov/apply-for-aid/fafsa/fafsa-deadlines" target="_blank" rel="noopener noreferrer">Check deadlines ↗</a>
+            </div>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow muted">YOUR EXPERIENCE</div><h2>Activities & involvement.</h2><p>Record clubs, work, family responsibilities, volunteering, and other experiences. Entries save separately from the profile.</p></div><button type="button" class="button primary" data-open="activity">Add an activity <span>↗</span></button></div>
+          <div id="activity-list" class="item-grid"></div>
+          <section id="document-vault" class="panel college-resource" aria-labelledby="document-vault-title">
+            <div class="eyebrow muted">OPTIONAL · THIS DEVICE ONLY</div><h2 id="document-vault-title" tabindex="-1">Your documents.</h2>
+            <p>Keep up to 5 files (5 MB each), such as transcripts, encrypted in this browser with a passphrase you choose. This is an experimental feature, not independently security reviewed. Do not store FAFSA identifiers, tax returns, passwords, or financial records.</p>
+            <p>Use a strong, unique passphrase and keep it somewhere safe: there is no recovery if it is lost. Files and names are encrypted while stored, but can be exposed while unlocked or on a compromised device. Downloaded files are unencrypted; store and delete them carefully. Official transcripts may need to be sent directly by your school.</p>
+            <p>Documents do not sync and are not included in the normal planning backup or removed by clearing planning data. Use the separate encrypted document backup and delete controls below. Browser data can be cleared or lost; keep the original files and a private backup.</p>
+            <div id="vault-status" role="status" aria-live="polite">Checking document storage...</div>
+            <div id="vault-controls" hidden>
+              <label class="field"><span>Document passphrase (for unlock or restore)</span><input id="vault-passphrase" type="password" autocomplete="off" minlength="12" placeholder="At least 12 characters"></label>
+              <label class="field" id="vault-confirm-wrap" hidden><span>Repeat passphrase to create documents</span><input id="vault-confirm" type="password" autocomplete="off" minlength="12"></label>
+              <div class="welcome-actions"><button type="button" class="button primary" id="vault-unlock">Create or unlock documents</button><button type="button" class="button secondary" id="vault-lock" hidden>Lock documents</button></div>
+              <div id="vault-unlocked" hidden>
+                <div id="vault-drop" class="vault-drop"><strong>Drop one document here</strong><label class="field"><span>Or choose a document</span><input id="vault-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"></label><p>Then select Encrypt and save document. Files are not sent to anyone.</p></div>
+                <button type="button" class="button secondary" id="vault-add">Encrypt and save document</button>
+                <div id="vault-list"></div>
+              </div>
+              <div class="welcome-actions"><button type="button" class="button secondary" id="vault-export">Download encrypted document backup</button><input id="vault-import" type="file" accept=".json,application/json"><label class="button secondary" for="vault-import">Restore document backup</label></div>
+              <p>Unlock to create a backup. Restoring replaces all documents in this browser and requires the backup's passphrase. It does not change your profile or other planning data.</p>
+              <button type="button" class="button secondary" id="vault-clear">Delete all documents and reset vault</button>
+            </div>
+          </section>
+        </section>
+
+        <section id="helper" class="page" hidden aria-labelledby="helper-title">
+          <div class="page-header"><div><div class="eyebrow"><span class="eyebrow-dot"></span> REUSE YOUR ANSWERS</div><h1 id="helper-title">Make applying <em>easier.</em></h1><p class="lede">Copy a saved answer, then paste it into the application yourself. Review every answer before submitting.</p></div></div>
+          <aside id="coach-helper" class="coach-tip" aria-label="Braelynn's guidance"></aside>
+          <div class="tip-strip"><span>✳</span><p><strong>You’re in control.</strong> Only saved information appears here. This app does not fill or submit other websites. Clipboard contents may be accessible to other apps or people using your device.</p></div>
+          <div id="helper-scholarship"></div>
+          <p class="helper-intro">Update and save details in <a href="#profile">My profile</a>, or edit a draft in <a href="#essays">Essay studio</a>. When you copy an answer, paste it only into a site you trust.</p>
+          <p class="helper-intro">Need a transcript or other saved file? <a href="#profile" data-vault-link>Open your documents</a>, then download a file to choose it on the provider's site.</p>
+          <div id="helper-copy-status" role="status" aria-live="polite"></div>
+          <div id="helper-content"></div>
+        </section>
+
+        <section id="colleges" class="page" hidden aria-labelledby="colleges-title">
+          <div class="page-header"><div><div class="eyebrow"><span class="eyebrow-dot"></span> BUILD YOUR SHORTLIST</div><h1 id="colleges-title">Find your <em>fit.</em></h1><p class="lede">Keep your options together and compare what matters to you.</p></div><button class="button primary" data-open="college">Add a college <span>↗</span></button></div>
+          <aside id="coach-colleges" class="coach-tip" aria-label="Braelynn's guidance"></aside>
+          <div class="tip-strip"><span>✳</span><p><strong>Fit starts with your details.</strong> Add your <a href="#profile"><u>profile</u></a> and enter verified program details for each U.S. college. Comparisons are prompts to investigate, not admission predictions.</p></div>
+          <div class="panel college-resource">
+            <h2>Keep track of application timelines.</h2>
+            <p>After saving a school, open its application link and check the dates for your program, entry term, and application round. Use Edit on the saved school to record when applications open, the deadline, when decisions are expected (including rolling or approximate windows), and any response deadline. Add the source and date you checked it.</p>
+            <p>Dates are not automatically retrieved and can change. Timeline tasks copy your dates. If you change a date, you can choose whether to update matching unfinished tasks. A decision window is not a promise of admission or a guaranteed notification date.</p>
+          </div>
+          <div class="panel college-resource">
+            <h2>Find a program near you.</h2>
+            <p>Search a field such as welding, HVAC, cosmetology, or electrical engineering. Choose the closest program title; these are federal reporting categories, not guarantees of a current program. Landman and other job titles may not have their own category; try related fields and ask schools.</p>
+            <p>Schools reported these programs to IPEDS for 2024–25, including programs with no awards that year; this provisional dataset is not updated automatically. Some schools or programs are missing, have changed, or may have closed. The school address may not be the training site. Verify current availability, location, accreditation, costs, and financial aid directly with each school.</p>
+            <form id="program-search-form" class="discovery-controls">
+              <label class="field"><span>Program or career</span><input id="program-query" type="search" maxlength="100" placeholder="e.g. welding or HVAC" required></label>
+              <label class="field"><span>Your starting ZIP code</span><input id="program-zip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Enter a five-digit ZIP code" placeholder="e.g. 77511" required></label>
+              <button type="submit" class="button primary" id="program-search-button">Find programs ↗</button>
+            </form>
+            <p>Your search and ZIP stay in your browser. The app loads a local federal-data file when you search; a website host can see the file request, but not your search terms. Distances are approximate straight-line miles from a Census ZIP Code Tabulation Area's representative point to the institution's reported address, not travel distance. Some ZIP codes have no matching area.</p>
+            <div id="program-options" hidden>
+              <label class="field"><span>Choose a reported program</span><select id="program-choice"></select></label>
+              <details class="optional-filters">
+              <summary id="program-filter-summary">More filters & sorting</summary>
+              <div class="discovery-controls">
+                <label class="field"><span>Maximum distance</span><select id="program-distance"><option value="">Any distance</option><option value="25">25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option><option value="250">250 miles</option></select></label>
+                <label class="field"><span>School control</span><select id="program-control"><option value="">All schools</option><option value="1">Public</option><option value="2">Private nonprofit</option><option value="3">Private for-profit</option></select></label>
+                <label class="field"><span>2022–23 average net price, up to</span><select id="program-cost"><option value="">Any or unavailable</option><option value="10000">$10,000</option><option value="20000">$20,000</option><option value="30000">$30,000</option><option value="40000">$40,000</option></select></label>
+                <label class="field"><span>Sort results</span><select id="program-sort"><option value="distance">Closest first</option><option value="cost">Lowest reported net price first</option></select></label>
+              </div>
+              <p>Net prices are old 2022–23 institution-wide annual averages for full-time, first-time undergraduates who received certain grants or scholarships; public-school figures use in-state or in-district rates. They are not program prices or your actual cost. Many schools, including schools reporting costs by program, have no comparable figure here. A price filter excludes unavailable figures; check current costs and aid with each school. Rankings are not included.</p>
+              </details>
+            </div>
+            <div id="program-status" role="status" aria-live="polite">Enter a program and ZIP code to start.</div>
+            <div id="program-results" class="item-grid discovery-list"></div>
+            <div class="college-pagination"><button type="button" class="button secondary" id="program-prev" disabled>Previous</button><button type="button" class="button secondary" id="program-next" disabled>Next</button></div>
+          </div>
+          <div class="panel college-resource">
+            <h2>Find colleges to compare.</h2>
+            <p>Search College Scorecard for reported operating schools, including community colleges, universities, and career schools. No school type is excluded by this search, but the directory may not include every school; you can also add one yourself.</p>
+            <p>The name, city, state, and ZIP code you enter are sent to the government API with the network request. Your saved profile is not sent, and your location is not detected automatically. Do not enter personal information in the name or city fields.</p>
+            <form id="college-search-form" class="discovery-controls" novalidate>
+              <label class="field"><span>College name or keyword</span><input id="college-search-name" type="search" maxlength="100" placeholder="e.g. Texas State"></label>
+              <button type="submit" class="button primary" id="college-search-button">Search colleges ↗</button>
+              <details class="optional-filters full-width">
+              <summary id="college-filter-summary">Search by location</summary>
+              <div class="discovery-controls">
+              <label class="field"><span>City</span><input id="college-search-city" type="search" maxlength="100" placeholder="e.g. Austin"></label>
+              <label class="field"><span>State or territory abbreviation</span><input id="college-search-state" maxlength="2" pattern="[A-Za-z]{2}" title="Enter a two-letter abbreviation, such as TX" placeholder="e.g. TX"></label>
+              <label class="field"><span>ZIP code for nearby schools</span><input id="college-search-zip" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Enter a five-digit ZIP code" placeholder="Optional"></label>
+              <label class="field"><span>Distance from ZIP</span><select id="college-search-distance"><option value="10">10 miles</option><option value="25" selected>25 miles</option><option value="50">50 miles</option><option value="100">100 miles</option></select></label>
+              </div>
+              </details>
+            </form>
+            <p>Distance applies only when you enter a ZIP code, and is measured from the ZIP's center. Search uses a shared demonstration key with low request limits. Results may be incomplete or out of date; verify details directly with the school. Saving a result copies its name, location, and website, not costs or application requirements.</p>
+            <div id="college-search-status" role="status" aria-live="polite">Enter a name, city, state, or ZIP code to search.</div>
+            <div id="college-search-results" class="item-grid discovery-list"></div>
+            <div class="college-pagination"><button type="button" class="button secondary" id="college-search-prev" disabled>Previous</button><button type="button" class="button secondary" id="college-search-next" disabled>Next</button></div>
+            <p>Research costs and outcomes on College Scorecard. Its figures describe groups of students, not your personal cost.</p>
+            <a class="button secondary" href="https://collegescorecard.ed.gov/" target="_blank" rel="noopener noreferrer">Open College Scorecard ↗</a>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow muted">YOUR SHORTLIST</div><h2>Colleges you're considering.</h2></div></div>
+          <div id="college-list" class="item-grid"></div>
+        </section>
+
+        <section id="scholarships" class="page" hidden aria-labelledby="scholarships-title">
+          <div class="page-header"><div><div class="eyebrow"><span class="eyebrow-dot"></span> INVEST IN YOUR FUTURE</div><h1 id="scholarships-title">Find your <em>opportunities.</em></h1><p class="lede">Explore trusted starting points, then save the scholarships you want to pursue.</p></div><button class="button primary" data-open="scholarship">Save a scholarship <span>↗</span></button></div>
+          <aside id="coach-scholarships" class="coach-tip" aria-label="Braelynn's guidance"></aside>
+          <div class="panel college-resource">
+            <h2 id="aid-start" tabindex="-1">Start with ways to pay.</h2>
+            <p>Explore federal grants, ask your school's financial aid office about its awards, and check state aid below. Eligibility and deadlines vary; verify them with the provider.</p>
+            <a class="button secondary" href="https://studentaid.gov/understand-aid/types/grants" target="_blank" rel="noopener noreferrer">Explore federal grants ↗</a>
+            <details class="optional-filters"><summary>Looking for career training?</summary>
+              <p>Some eligible students can get help with training through workforce programs. Ask an American Job Center about eligibility and available funding.</p>
+              <a class="small-link" href="https://www.careeronestop.org/LocalHelp/EmploymentAndTraining/find-WIOA-training-programs.aspx" target="_blank" rel="noopener noreferrer">Find WIOA-eligible training ↗</a> ·
+              <a class="small-link" href="https://www.careeronestop.org/LocalHelp/AmericanJobCenters/find-american-job-centers.aspx" target="_blank" rel="noopener noreferrer">Find a local job center ↗</a>
+            </details>
+          </div>
+          <p class="helper-intro">Already applying? <a href="#helper">Open your application helper</a> to copy saved answers.</p>
+          <div class="section-heading"><div><div class="eyebrow muted">STATE-SPECIFIC OPPORTUNITIES</div><h2>Explore state aid.</h2><p>Find a state aid agency for any of the 50 states or Washington, D.C. Some awards depend on residency, the school you attend, or both.</p></div></div>
+          <div class="tip-strip"><span>✳</span><p><strong>Compare your situation.</strong> Optionally add your scholarship residency and a school state in <a href="#profile"><u>your profile</u></a>. A mailing address or state selection does not establish eligibility.</p></div>
+          <div class="panel state-picker">
+            <label class="field"><span>Explore aid in a state</span><select id="state-select"><option value="">Choose a state</option></select></label>
+            <div id="state-resource" aria-live="polite"></div>
+            <p class="source-credit">Agency directory based on <a href="https://www.nassgap.org/advocacy-news-history/links-and-resources/" target="_blank" rel="noopener noreferrer">NASSGAP state grant agency listings</a>. Links are starting points, not confirmed individual awards.</p>
+          </div>
+          <div id="texas-resources" hidden>
+            <div id="texas-list" class="item-grid discovery-list"></div>
+            <p class="source-credit">Texas examples were checked against linked official state pages on November 29, 2026; they are not updated automatically and application windows are unconfirmed.</p>
+          </div>
+          <div class="section-heading"><div><div class="eyebrow muted">DISCOVER OPPORTUNITIES</div><h2>Search and compare.</h2><p>Search a small public directory focused on Nevada, with some broader awards. Coverage is not nationwide or complete.</p></div></div>
+          <div class="panel">
+            <p>We download the directory from a third party and compare it with your saved profile in this browser; your profile and search words are not sent to the directory. The directory receives a network request. Verify availability, requirements, and deadlines with each provider.</p>
+            <div class="discovery-controls">
+              <label class="field"><span>Search name, provider, or description</span><input id="discovery-query" type="search" placeholder="Optional keyword"></label>
+              <button type="button" class="button primary" id="search-directory">Search directory <span>↗</span></button>
+            </div>
+            <details class="optional-filters">
+            <summary id="discovery-filter-summary">More scholarship filters</summary>
+            <div class="discovery-controls">
+              <label class="field"><span>Application window</span><select id="discovery-window"><option value="open-unknown">Open, rolling, or unconfirmed</option><option value="open">Reported open or rolling</option><option value="all">All, including closed and upcoming</option></select></label>
+              <label class="field"><span>Residency filter</span><select id="discovery-residency"><option value="all">All residency listings</option><option value="profile">Use saved residency state</option></select></label>
+              <label class="field"><span>Source verification</span><select id="discovery-freshness"><option value="all">Any or unknown</option><option value="recent">Verified within 365 days</option></select></label>
+            </div>
+            </details>
+            <p class="source-credit">Source: <a href="https://github.com/Grudged/open-scholarships" target="_blank" rel="noopener noreferrer">Open Scholarships by Grudged LLC</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Data may be stale or incomplete.</p>
+            <div id="discovery-status" role="status" aria-live="polite">Search to load directory data. Save a profile to see comparisons.</div>
+          </div>
+          <div id="discovery-list" class="item-grid discovery-list"></div>
+          <div class="section-heading"><div><div class="eyebrow muted">START EXPLORING</div><h2>Find scholarships.</h2><p>These links open other sites, not individual applications. No search includes every award; verify the provider, eligibility, and deadlines.</p></div></div>
+          <div class="resource-grid">
+            <a class="resource-card" href="https://www.careeronestop.org/Toolkit/Training/find-scholarships.aspx" target="_blank" rel="noopener noreferrer"><span class="resource-icon">✳</span><div><strong>CareerOneStop</strong><p>Search scholarships, grants, and awards from the U.S. Department of Labor.</p><span>EXPLORE RESOURCE ↗</span></div></a>
+            <a class="resource-card" href="https://scholarshipamerica.org/students/browse-scholarships/" target="_blank" rel="noopener noreferrer"><span class="resource-icon peach-icon">✧</span><div><strong>Scholarship America</strong><p>Browse awards, including some for community, technical, and trade schools.</p><span>BROWSE AWARDS ↗</span></div></a>
+            <a class="resource-card" href="https://cof.org/page/community-foundation-locator" target="_blank" rel="noopener noreferrer"><span class="resource-icon sage-icon">↗</span><div><strong>Local foundations</strong><p>Find community foundations near you and check their scholarship pages.</p><span>FIND FOUNDATIONS ↗</span></div></a>
+            <a class="resource-card" href="https://bigfuture.collegeboard.org/scholarship-search" target="_blank" rel="noopener noreferrer"><span class="resource-icon peach-icon">✧</span><div><strong>BigFuture</strong><p>Explore scholarship opportunities with College Board's search tool.</p><span>EXPLORE RESOURCE ↗</span></div></a>
+            <a class="resource-card" href="https://studentaid.gov/understand-aid/types/scholarships" target="_blank" rel="noopener noreferrer"><span class="resource-icon sage-icon">↗</span><div><strong>Federal Student Aid</strong><p>Learn where to look and how to avoid scholarship scams.</p><span>EXPLORE RESOURCE ↗</span></div></a>
+          </div>
+          <p class="helper-intro">Also ask your school counselor, college financial aid office, employer, and local organizations. Found an award elsewhere? Use <strong>Save a scholarship</strong> above to enter its details and application link, then choose <strong>Prepare to apply</strong> on the saved card.</p>
+          <div class="section-heading list-heading"><div><div class="eyebrow muted">KEEP TRACK</div><h2>Your saved scholarships.</h2><p>Fit notes use only the requirements you enter. They do not determine eligibility.</p></div></div><div id="scholarship-list" class="item-grid"></div>
+        </section>
+
+        <section id="tasks" class="page" hidden aria-labelledby="tasks-title">
+          <div class="page-header"><div><div class="eyebrow"><span class="eyebrow-dot"></span> ONE THING AT A TIME</div><h1 id="tasks-title">Make a little <em>progress.</em></h1><p class="lede">Turn the big stuff into small steps. You don't have to do it all today.</p></div><button class="button primary" data-open="task">Add a task <span>↗</span></button></div>
+          <aside id="coach-tasks" class="coach-tip" aria-label="Braelynn's guidance"></aside>
+          <div class="tip-strip"><span>✳</span><p><strong>Not sure where to start?</strong> Generate a checklist from a saved college or scholarship. Check provider requirements and update tasks and dates as needed; generated dates are snapshots.</p></div>
+          <div class="section-heading"><div><div class="eyebrow muted">YOUR TO-DO LIST</div><h2>The next steps.</h2><p id="task-progress"></p></div></div><div id="task-list" class="task-list"></div>
+        </section>
+
+        <section id="essays" class="page" hidden aria-labelledby="essays-title">
+          <div class="page-header"><div><div class="eyebrow"><span class="eyebrow-dot"></span> YOUR STORY MATTERS</div><h1 id="essays-title">Find your <em>voice.</em></h1><p class="lede">A little space to brainstorm, write, and come back to your story.</p></div><button class="button primary" data-open="essay">Start a draft <span>↗</span></button></div>
+          <aside id="coach-essays" class="coach-tip" aria-label="Braelynn's guidance"></aside>
+          <div class="tip-strip"><span>✳</span><p><strong>Start before you're ready.</strong> Write about a moment that changed your perspective, a community that shaped you, or something you can't stop learning about.</p></div>
+          <div class="section-heading"><div><div class="eyebrow muted">YOUR WORDS, YOUR WAY</div><h2>Essay drafts.</h2><p>Drafts are saved in this browser when you select Save.</p></div></div><div id="essay-list" class="item-grid"></div>
+        </section>
+
+        <section id="feedback" class="page" hidden aria-labelledby="feedback-title">
+          <div class="page-header"><div><div class="eyebrow"><span class="eyebrow-dot"></span> HELP US IMPROVE</div><h1 id="feedback-title">Share your <em>feedback.</em></h1><p class="lede">Tell us what worked, what was confusing, or what you would change.</p></div></div>
+          <div class="panel">
+            <p>Do not include personal information, passwords, transcripts, or other sensitive details. Feedback is not saved or sent automatically. Copy it and send it to the person who invited you to test. It will be lost if you reload or close this page.</p>
+            <p>Copied text may be available to other apps or people using this device. Review your feedback before sharing it.</p>
+            <label class="field" for="feedback-text"><span>Your feedback</span><textarea id="feedback-text" placeholder="What worked? What was confusing? What would you change?"></textarea></label>
+            <button type="button" class="button primary" id="feedback-copy">Copy feedback</button>
+            <div id="feedback-status" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <dialog id="planning-unlock" aria-labelledby="planning-unlock-title">
+    <form id="planning-unlock-form">
+      <h2 id="planning-unlock-title">Protect your planning information.</h2>
+      <p id="planning-unlock-description"></p>
+      <p>Use a strong, unique passphrase and keep it safe. There is no recovery if it is lost. Data can still be exposed while unlocked or on a compromised device. This prototype has not had an independent security review.</p>
+      <label class="field"><span>Planning passphrase</span><input id="planning-passphrase" type="password" minlength="12" autocomplete="off" required></label>
+      <label class="field" id="planning-confirm-wrap"><span>Repeat planning passphrase</span><input id="planning-confirm" type="password" minlength="12" autocomplete="off"></label>
+      <div id="planning-status" role="alert"></div>
+      <div class="dialog-actions"><button type="submit" class="button primary" id="planning-unlock-button">Continue</button></div>
+    </form>
+  </dialog>
+  <dialog id="editor">
+    <form id="editor-form">
+      <div class="dialog-heading"><div><div class="eyebrow muted" id="dialog-eyebrow"></div><h2 id="dialog-title"></h2></div><button class="close-button" type="button" aria-label="Close dialog" id="close-dialog">×</button></div>
+      <div id="form-fields"></div>
+      <div id="editor-storage-warning" class="storage-dialog-warning" role="alert" hidden></div>
+      <div class="dialog-actions"><button type="button" class="button secondary" id="cancel-dialog">Cancel</button><button class="button primary" type="submit">Save <span>↗</span></button></div>
+    </form>
+  </dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
